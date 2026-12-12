@@ -1,0 +1,39 @@
+@use 'variables' as *;
+
+@font-face {
+  font-family: 'Karla';
+  src: url('../assets/fonts/Karla-VariableFont_wght.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Karla';
+  src: url('../assets/fonts/Karla-Italic-VariableFont_wght.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+body {
+  font-family: 'Karla', sans-serif;
+  letter-spacing: 0;
+  background-color: $green-200;
+  color: $grey-900;
+  display: grid;
+  place-items: center;
+  padding: $size-400 $size-200;
+}
+
+input, button, textarea, select {
+  font-family: inherit;
+}

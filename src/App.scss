@@ -1,0 +1,98 @@
+@use './styles/variables' as *;
+
+main {
+  background-color: $white;
+  border-radius: $size-200;
+  display: flex;
+  flex-direction: column;
+  gap: $size-400;
+  min-width: 343px;
+  padding: $size-300;
+
+  h1 {
+    font-weight: 700;
+    font-size: $size-400;
+    line-height: 1;
+    letter-spacing: -1px;
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: $size-300;
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: $size-100;
+
+      label {
+        font-weight: 400;
+        font-size: $size-200;
+        line-height: 1.5;
+      }
+
+      input, textarea {
+        padding: $size-150 $size-300;
+        border-radius: $size-100;
+        border: 1px solid $grey-500;
+      }
+
+      textarea {
+        min-height: calc(240 / 16 * 1rem);
+      }
+    }
+
+    fieldset {
+      border: none;
+      display: flex;
+      flex-direction: column;
+      gap: $size-200;
+      padding: 0;
+
+      legend {
+        margin-bottom: $size-200;
+      }
+
+      .radio-group {
+        display: flex;
+        align-items: center;
+        gap: $size-150;
+        border: 1px solid $grey-500;
+        border-radius: $size-100;
+        padding: $size-150 $size-300;
+
+        label {
+          margin-bottom: 2px;
+          font-size: $size-225;
+          line-height: 1.5;
+        }
+      }
+    }
+
+    .asterisk {
+      color: $green-600;
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: center;
+      gap: $size-200;
+
+      label {
+        font-size: $size-200;
+        line-height: 1.5;
+      }
+    }
+
+    button {
+      background-color: $green-600;
+      color: $white;
+      font-size: $size-225;
+      line-height: 1.5;
+      padding: $size-200 $size-500;
+      border-radius: $size-100;
+      border: none;
+    }
+  }
+}
