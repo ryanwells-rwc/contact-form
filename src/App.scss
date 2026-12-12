@@ -18,15 +18,12 @@ main {
   flex-direction: column;
   gap: $size-400;
   min-width: 343px;
+  max-width: calc(736 / 16 * 1rem);
   padding: $size-300;
 
   @media (min-width: $breakpoint-tablet) {
-    min-width: calc(690 / 16 * 1rem);
-    max-width: calc(736 / 16 * 1rem);
     width: 100%;
-  }
-
-  @media (min-width: $breakpoint-desktop) {
+    padding: $size-400;
   }
 
   .toast {

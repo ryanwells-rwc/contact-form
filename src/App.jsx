@@ -2,15 +2,17 @@ import './App.scss'
 import iconSuccess from './assets/icons/icon-success-check.svg'
 import {useState} from "react";
 
+const initialFormData = {
+  firstName: '',
+  lastName: '',
+  email: '',
+  queryType: '',
+  message: '',
+  consent: false,
+};
+
 const App = () => {
-  const [formData, setFormData] = useState({
-    firstName: '',
-    lastName: '',
-    email: '',
-    queryType: '',
-    message: '',
-    consent: false,
-  });
+  const [formData, setFormData] = useState(initialFormData);
   const [errors, setErrors] = useState({});
   const [isSubmitted, setIsSubmitted] = useState(false);
 
@@ -61,6 +63,7 @@ const App = () => {
       setIsSubmitted(true);
       setErrors({});
       window.scrollTo({ top: 0, behavior: 'smooth' });
+      setFormData(initialFormData);
     }
   };
 
