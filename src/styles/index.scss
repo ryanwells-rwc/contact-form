@@ -32,6 +32,10 @@ body {
   display: grid;
   place-items: center;
   padding: $size-400 $size-200;
+
+  @media (min-width: $breakpoint-tablet) {
+    padding: $size-1600 $size-500;
+  }
 }
 
 input, button, textarea, select {

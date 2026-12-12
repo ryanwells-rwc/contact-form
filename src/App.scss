@@ -1,5 +1,16 @@
 @use './styles/variables' as *;
 
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -100px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
 main {
   background-color: $white;
   border-radius: $size-200;
@@ -8,6 +19,47 @@ main {
   gap: $size-400;
   min-width: 343px;
   padding: $size-300;
+
+  @media (min-width: $breakpoint-tablet) {
+    min-width: calc(690 / 16 * 1rem);
+    max-width: calc(736 / 16 * 1rem);
+    width: 100%;
+  }
+
+  @media (min-width: $breakpoint-desktop) {
+  }
+
+  .toast {
+    display: flex;
+    flex-direction: column;
+    gap: $size-100;
+    background-color: $grey-900;
+    color: $white;
+    border-radius: $size-150;
+    padding: $size-300;
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    top: $size-300;
+    width: calc(327 / 16 * 1rem);
+    animation: fadeIn 0.5s ease-out;
+
+    .toast-header-container {
+      display: flex;
+      align-items: center;
+      gap: $size-100;
+
+      h2 {
+        font-size: $size-225;
+        line-height: 1.5;
+      }
+    }
+
+    p {
+      font-size: $size-200;
+      line-height: 1.5;
+    }
+  }
 
   h1 {
     font-weight: 700;
@@ -21,10 +73,25 @@ main {
     flex-direction: column;
     gap: $size-300;
 
+    .names-row {
+      display: flex;
+      flex-direction: column;
+      gap: $size-300;
+
+      @media (min-width: $breakpoint-tablet) {
+        flex-direction: row;
+        gap: $size-200;
+      }
+    }
+
     .input-group {
       display: flex;
       flex-direction: column;
       gap: $size-100;
+
+      @media (min-width: $breakpoint-tablet) {
+        flex: 1;
+      }
 
       label {
         font-weight: 400;
@@ -40,6 +107,11 @@ main {
 
       textarea {
         min-height: calc(240 / 16 * 1rem);
+
+        @media (min-width: $breakpoint-tablet) {
+          min-height: calc(132 / 16 * 1rem);
+          max-height: calc(132 / 16 * 1rem);
+        }
       }
     }
 
@@ -49,6 +121,17 @@ main {
       flex-direction: column;
       gap: $size-200;
       padding: 0;
+
+      .radio-options {
+        display: flex;
+        flex-direction: column;
+        gap: $size-200;
+
+        @media (min-width: $breakpoint-tablet) {
+          flex-direction: row;
+          gap: $size-200;
+        }
+      }
 
       legend {
         margin-bottom: $size-200;
@@ -61,11 +144,38 @@ main {
         border: 1px solid $grey-500;
         border-radius: $size-100;
         padding: $size-150 $size-300;
+        cursor: pointer;
 
-        label {
+        @media (min-width: $breakpoint-tablet) {
+          flex: 1;
+        }
+
+        input[type="radio"] {
+          appearance: none;
+          width: $size-250;
+          height: $size-250;
+          border-radius: 50%;
+          border: 1px solid $grey-500;
+          cursor: pointer;
+
+          &:checked {
+            background-image: url('./assets/icons/icon-radio-selected.svg');
+            background-repeat: no-repeat;
+            background-position: center;
+            border-color: $green-600;
+          }
+        }
+
+        &:has(input:checked) {
+          border-color: $green-600;
+          background-color: $green-200;
+        }
+
+        span {
           margin-bottom: 2px;
           font-size: $size-225;
           line-height: 1.5;
+          cursor: pointer;
         }
       }
     }
@@ -79,9 +189,27 @@ main {
       align-items: center;
       gap: $size-200;
 
+      input[type="checkbox"] {
+        appearance: none;
+        width: $size-225;
+        height: $size-225;
+        border: 1px solid $grey-500;
+        border-radius: 3px;
+        cursor: pointer;
+        flex-shrink: 0;
+
+        &:checked {
+          border: none;
+          background-image: url('./assets/icons/icon-checkbox-check.svg');
+          background-repeat: no-repeat;
+          background-position: center;
+        }
+      }
+
       label {
         font-size: $size-200;
         line-height: 1.5;
+        cursor: pointer;
       }
     }
 
@@ -93,6 +221,16 @@ main {
       padding: $size-200 $size-500;
       border-radius: $size-100;
       border: none;
+    }
+
+    input.error-input, textarea.error-input {
+      border-color: $red;
+    }
+
+    .error {
+      color: $red;
+      font-size: $size-200;
+      line-height: 1.5;
     }
   }
 }
