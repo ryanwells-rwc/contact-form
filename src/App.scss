@@ -17,7 +17,7 @@ main {
   display: flex;
   flex-direction: column;
   gap: $size-400;
-  min-width: 343px;
+  width: 100%;
   max-width: calc(736 / 16 * 1rem);
   padding: $size-300;
 
@@ -113,11 +113,11 @@ main {
         padding: $size-150 $size-300;
         border-radius: $size-100;
         border: 1px solid $grey-500;
+        transition: border-color 0.3s ease;
 
         &:hover {
           cursor: pointer;
           border-color: $green-600;
-          transition: border-color 0.3s ease;
         }
       }
 
@@ -253,7 +253,7 @@ main {
 
       &:hover {
         cursor: pointer;
-        background-color: #064236;
+        background-color: $green-700;
         transition: background-color 0.3s ease;
       }
     }

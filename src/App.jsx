@@ -18,6 +18,12 @@ const App = () => {
 
   const handleChange = (e) => {
     const {name, value, type, checked} = e.target;
+    if (errors[name]) {
+      setErrors(prevErrors => ({
+        ...prevErrors,
+        [name]: ''
+      }));
+    }
 
     setFormData(prevData => ({
       ...prevData,
@@ -58,6 +64,22 @@ const App = () => {
     }
 
     if (Object.keys(newErrors).length > 0) {
+      const fieldOrder = [
+        'firstName',
+        'lastName',
+        'email',
+        'queryType',
+        'message',
+        'consent'
+      ];
+      fieldOrder.find((field) => {
+        if (newErrors[field]) {
+          const targetId = field === 'queryType' ? 'queryGeneral' : field;
+          document.getElementById(targetId)?.focus();
+          return true;
+        }
+        return false;
+      });
       setErrors(newErrors);
     } else {
       setIsSubmitted(true);
@@ -87,14 +109,14 @@ const App = () => {
                    onChange={handleChange} className={errors.firstName ? 'error-input' : ''}
                    aria-invalid={errors.firstName ? 'true' : 'false'}
                    aria-describedby={errors.firstName ? 'firstName-error' : undefined}/>
-            {errors.firstName && <p className="error" id="firstName-error">{errors.firstName}</p>}
+            {errors.firstName && <p className="error" id="firstName-error" role="alert">{errors.firstName}</p>}
           </div>
           <div className="input-group">
             <label htmlFor="lastName">Last Name <span className="asterisk">*</span></label>
             <input type="text" id="lastName" name="lastName" value={formData.lastName} required onChange={handleChange}
                    className={errors.lastName ? 'error-input' : ''} aria-invalid={errors.lastName ? 'true' : 'false'}
                    aria-describedby={errors.lastName ? 'lastName-error' : undefined}/>
-            {errors.lastName && <p className="error" id="lastName-error">{errors.lastName}</p>}
+            {errors.lastName && <p className="error" id="lastName-error" role="alert">{errors.lastName}</p>}
           </div>
         </div>
         <div className="input-group">
@@ -102,7 +124,7 @@ const App = () => {
           <input type="email" id="email" name="email" value={formData.email} required onChange={handleChange}
                  className={errors.email ? 'error-input' : ''} aria-invalid={errors.email ? 'true' : 'false'}
                  aria-describedby={errors.email ? 'email-error' : undefined}/>
-          {errors.email && <p className="error" id="email-error">{errors.email}</p>}
+          {errors.email && <p className="error" id="email-error" role="alert">{errors.email}</p>}
         </div>
         <fieldset>
           <legend>Query Type <span className="asterisk">*</span></legend>
@@ -122,14 +144,14 @@ const App = () => {
               <span>Support Request</span>
             </label>
           </div>
-          {errors.queryType && <p className="error" id="queryType-error">{errors.queryType}</p>}
+          {errors.queryType && <p className="error" id="queryType-error" role="alert">{errors.queryType}</p>}
         </fieldset>
         <div className="input-group">
           <label htmlFor="message">Message <span className="asterisk">*</span></label>
           <textarea id="message" name="message" value={formData.message} required onChange={handleChange}
                     className={errors.message ? 'error-input' : ''} aria-invalid={errors.message ? 'true' : 'false'}
                     aria-describedby={errors.message ? 'message-error' : undefined}/>
-          {errors.message && <p className="error" id="message-error">{errors.message}</p>}
+          {errors.message && <p className="error" id="message-error" role="alert">{errors.message}</p>}
         </div>
         <div className="checkbox-group">
           <input type="checkbox" id="consent" name="consent" checked={formData.consent} required
@@ -137,7 +159,7 @@ const App = () => {
                  aria-describedby={errors.consent ? 'consent-error' : undefined}/>
           <label htmlFor="consent">I consent to being contacted by the team <span className="asterisk">*</span></label>
         </div>
-        {errors.consent && <p className="error" id="consent-error">{errors.consent}</p>}
+        {errors.consent && <p className="error" id="consent-error" role="alert">{errors.consent}</p>}
         <button type="submit">Submit</button>
       </form>
     </main>
