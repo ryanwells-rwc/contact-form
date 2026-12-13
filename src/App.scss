@@ -38,7 +38,7 @@ main {
     left: 50%;
     transform: translateX(-50%);
     top: $size-300;
-    width: calc(327 / 16 * 1rem);
+    width: min(calc(327 / 16 * 1rem), calc(100vw - 2 * $size-200));
     animation: fadeIn 0.5s ease-out;
 
     @media (min-width: $breakpoint-tablet) {
@@ -250,11 +250,11 @@ main {
       padding: $size-200 $size-500;
       border-radius: $size-100;
       border: none;
+      transition: background-color 0.3s ease;
 
       &:hover {
         cursor: pointer;
         background-color: $green-700;
-        transition: background-color 0.3s ease;
       }
     }
 
